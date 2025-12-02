@@ -1,0 +1,21 @@
+name: reloj_mundial
+description: "Aplicación de reloj mundial en tiempo real"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  # Elimina la referencia a la fuente digital si no la tienes
