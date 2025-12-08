@@ -1,12 +1,17 @@
+// Libreria para Timer
 import 'dart:async';
-
+// Libreria de Material
 import 'package:flutter/material.dart';
+// Libreria para internalizacion
 import 'package:intl/intl.dart';
 
+// Metodo Main
 void main() {
+  // Inicializacion de componente principal
   runApp(const RelojMundialApp());
 }
 
+// Creacion de la clase principal, Extiende de
 class RelojMundialApp extends StatelessWidget {
   const RelojMundialApp({super.key});
 
@@ -35,7 +40,7 @@ class _PantallaRelojState extends State<PantallaReloj> {
   late Timer _timer;
   bool _mostrarSegundos = true;
   bool _formato24Horas = true;
-  
+
   final List<Map<String, dynamic>> _ciudades = [
     {'nombre': 'Londres', 'bandera': '🇬🇧', 'diferencia': 0},
     {'nombre': 'París', 'bandera': '🇫🇷', 'diferencia': 1},
@@ -58,26 +63,30 @@ class _PantallaRelojState extends State<PantallaReloj> {
   String _obtenerHoraZonaHoraria(int diferencia) {
     final ahora = DateTime.now().toUtc();
     final horaZona = ahora.add(Duration(hours: diferencia));
-    
+
     if (_formato24Horas) {
-      return DateFormat(_mostrarSegundos ? 'HH:mm:ss' : 'HH:mm').format(horaZona);
+      return DateFormat(_mostrarSegundos ? 'HH:mm:ss' : 'HH:mm')
+          .format(horaZona);
     } else {
-      return DateFormat(_mostrarSegundos ? 'hh:mm:ss a' : 'hh:mm a').format(horaZona);
+      return DateFormat(_mostrarSegundos ? 'hh:mm:ss a' : 'hh:mm a')
+          .format(horaZona);
     }
   }
 
   String _obtenerHoraLocal() {
     if (_formato24Horas) {
-      return DateFormat(_mostrarSegundos ? 'HH:mm:ss' : 'HH:mm').format(_horaActual);
+      return DateFormat(_mostrarSegundos ? 'HH:mm:ss' : 'HH:mm')
+          .format(_horaActual);
     } else {
-      return DateFormat(_mostrarSegundos ? 'hh:mm:ss a' : 'hh:mm a').format(_horaActual);
+      return DateFormat(_mostrarSegundos ? 'hh:mm:ss a' : 'hh:mm a')
+          .format(_horaActual);
     }
   }
 
   Widget _buildRelojPrincipal() {
     return Container(
       margin: const EdgeInsets.all(20),
-      padding: const EdgeInsets.all(30),
+      padding: const EdgeInsets.all(20), // Reducido
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [Colors.blue.shade900, Colors.purple.shade800],
@@ -87,42 +96,49 @@ class _PantallaRelojState extends State<PantallaReloj> {
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            // ignore: deprecated_member_use
-            color: Colors.blue.withOpacity(0.3),
+            color: Colors.blue.withAlpha(30),
             blurRadius: 20,
             spreadRadius: 5,
           ),
         ],
       ),
       child: Column(
-        mainAxisSize: MainAxisSize.min, // IMPORTANTE: Evita overflow
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            DateFormat('EEEE, d MMMM y').format(_horaActual),
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 18,
+          FittedBox(
+            // ✅ Ajusta tamaño automáticamente
+            fit: BoxFit.scaleDown,
+            child: Text(
+              DateFormat('EEEE, d MMMM y').format(_horaActual),
+              style: const TextStyle(
+                color: Colors.white70,
+                fontSize: 16, // Reducido
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 20),
-          Text(
-            _obtenerHoraLocal(),
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 56, // Reducido para evitar problemas
-              fontWeight: FontWeight.bold,
-              fontFamily: 'monospace',
-              letterSpacing: 2,
+          const SizedBox(height: 15),
+          FittedBox(
+            // ✅ CRUCIAL: Ajusta el tamaño del reloj
+            fit: BoxFit.scaleDown,
+            child: Text(
+              _obtenerHoraLocal(),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 48, // Reducido base
+                fontWeight: FontWeight.bold,
+                fontFamily: 'monospace',
+                letterSpacing: 1,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
           ),
           const SizedBox(height: 10),
           const Text(
             'Tu ubicación',
             style: TextStyle(
               color: Colors.white70,
-              fontSize: 16,
+              fontSize: 14,
             ),
           ),
         ],
@@ -170,9 +186,9 @@ class _PantallaRelojState extends State<PantallaReloj> {
           ),
           const SizedBox(height: 4),
           Text(
-            ciudad['diferencia'] == 0 
+            ciudad['diferencia'] == 0
                 ? 'GMT'
-                : ciudad['diferencia'] > 0 
+                : ciudad['diferencia'] > 0
                     ? 'GMT+${ciudad['diferencia']}'
                     : 'GMT${ciudad['diferencia']}',
             style: const TextStyle(
@@ -242,23 +258,26 @@ class _PantallaRelojState extends State<PantallaReloj> {
         centerTitle: true,
         backgroundColor: Colors.blue[900],
       ),
-      body: SafeArea( // IMPORTANTE: Evita overlap con notches
-        child: SingleChildScrollView( // ¡PERMITE SCROLL!
+      body: SafeArea(
+        // IMPORTANTE: Evita overlap con notches
+        child: SingleChildScrollView(
+          // ¡PERMITE SCROLL!
           child: Padding(
             padding: const EdgeInsets.only(bottom: 20), // Espacio extra
             child: Column(
-              mainAxisSize: MainAxisSize.min, // CRUCIAL: No expande más de lo necesario
+              mainAxisSize:
+                  MainAxisSize.min, // CRUCIAL: No expande más de lo necesario
               children: [
                 const SizedBox(height: 10),
-                
+
                 _buildRelojPrincipal(),
-                
+
                 const SizedBox(height: 20),
-                
+
                 _buildSelectorFormatos(),
-                
+
                 const SizedBox(height: 20),
-                
+
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Text(
@@ -270,15 +289,16 @@ class _PantallaRelojState extends State<PantallaReloj> {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 15),
-                
+
                 // Grid de ciudades - Uso LayoutBuilder para responsive
                 LayoutBuilder(
                   builder: (context, constraints) {
                     final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
                     return GridView.builder(
-                      physics: const NeverScrollableScrollPhysics(), // No scroll interno
+                      physics:
+                          const NeverScrollableScrollPhysics(), // No scroll interno
                       shrinkWrap: true, // IMPORTANTE: Se ajusta al contenido
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: crossAxisCount,
@@ -294,9 +314,9 @@ class _PantallaRelojState extends State<PantallaReloj> {
                     );
                   },
                 ),
-                
+
                 const SizedBox(height: 20),
-                
+
                 // Información adicional
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 20),
